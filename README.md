@@ -2,8 +2,8 @@
 
 A personal collection of **agent skills** — self-contained folders that a `SKILL.md`-aware
 runtime (Claude Code, WorkBuddy, OpenClaw, Hermes) can load on demand. Each skill bundles
-the runbook the agent follows (`SKILL.md`), human documentation (`README.md`), and the
-small Python helpers that do the actual work.
+the runbook the agent follows (`SKILL.md`), human documentation (`README.md`), and
+any helpers required by the workflow.
 
 This is **not a Python package** and there is no CLI to install. You install a skill by
 copying one folder into your agent's skills directory. This file is the map; each skill's
@@ -13,6 +13,7 @@ own README is the detailed documentation.
 
 | Skill | What it does | Backend |
 | --- | --- | --- |
+| [`superimpose-image`](./superimpose-image/README.md) | Confirm and apply supplied overlays in specific areas, then verify that every locked pixel was preserved | Agent's image compositing and pixel comparison tools |
 | [`image-gen`](./image-gen/README.md) | Text-to-image, single-image edit, multi-image combine; remembers providers and used models | DashScope/Qwen-style multimodal generation API |
 | [`qwen-video-gen`](./qwen-video-gen/README.md) | Async video synthesis: Wan 3.0 text/image-to-video, Omni-Reference (image/video/audio), deck/doc/web-page → video, video edit and extend; Wan 2.x legacy appendix | DashScope/Qwen async video-synthesis API |
 | [`video-trim`](./video-trim/README.md) | Cut one or more time ranges out of a video and stitch the kept segments into one file; lossless stream copy or frame-accurate re-encode | Local `ffmpeg` / `ffprobe`, no network |
@@ -23,8 +24,8 @@ own README is the detailed documentation.
 ([transcribe](./meralion-transcribe/README.zh-CN.md),
 [insights](./workbuddy-insights/README.zh-CN.md)).
 
-Invoke with `/image-gen`, `/qwen-video-gen`, `/video-trim`, `/meralion-transcribe`, or
-`/workbuddy-insights` — or just describe the task in plain language. The `description`
+Invoke with `/superimpose-image`, `/image-gen`, `/qwen-video-gen`, `/video-trim`,
+`/meralion-transcribe`, or `/workbuddy-insights` — or just describe the task in plain language. The `description`
 frontmatter in each `SKILL.md` lists its trigger phrases.
 
 ## Install
@@ -55,6 +56,7 @@ Install roots differ by runtime — use whichever your agent's skill loader read
 
 | Skill | Credential | Local tooling |
 | --- | --- | --- |
+| `superimpose-image` | none | Precise image compositing, lossless export, and pixel comparison |
 | `image-gen` | `DASHSCOPE_API_KEY` | Python 3 |
 | `qwen-video-gen` | `DASHSCOPE_API_KEY` | Python 3 |
 | `video-trim` | none | Python 3, `ffmpeg` + `ffprobe` on `PATH` |
