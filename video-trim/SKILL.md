@@ -65,5 +65,5 @@ Keep the report short — this is a local file operation, not a deliverable need
 
 ## Notes
 - This is a fully local, deterministic ffmpeg wrapper — no subagent needed for a single request. Only worth backgrounding if reencode mode is used on a very long video and Gregg has other work to hand you in the meantime.
-- Source files are never modified — output is always a new file.
+- Source files are never modified. The script refuses an output that is the source, and refuses an existing output unless the spec sets `"overwrite": true` (only after Gregg agrees).
 - If Gregg gives overlapping or out-of-order segments, use the order he specified (that's a valid creative choice, e.g. reordering clips), but flag if segments overlap each other since that's more often a mistake than intentional.

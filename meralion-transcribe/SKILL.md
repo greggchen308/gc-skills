@@ -61,9 +61,9 @@ If Keychain retrieval fails, fall back to env var `MERALION_KEY` (user supplies 
 ```bash
 security add-generic-password -s "meralion.ai" -w "PASTE_NEW_KEY_HERE" -U
 ```
-Verify:
+Verify without printing the key (never run `find-generic-password ... -w` on its own):
 ```bash
-security find-generic-password -s "meralion.ai" -w
+security find-generic-password -s "meralion.ai" >/dev/null 2>&1 && echo SET || echo MISSING
 ```
 Inspect metadata only (no secret printed) with `security find-generic-password -s "meralion.ai"` (shows `acct`/`svce`).
 

@@ -12,7 +12,8 @@ spec.json shape:
     {"start": "12:21", "end": "47:56"},
     {"start": "1:02:00", "end": "1:05:30"}
   ],
-  "mode": "lossless" | "reencode"
+  "mode": "lossless" | "reencode",
+  "overwrite": false            (optional; the source is never overwritten)
 }
 
 Timestamps accept HH:MM:SS, MM:SS, or raw seconds (int/float), as strings.
@@ -102,6 +103,14 @@ def main():
     if not os.path.isfile(source):
         print(json.dumps({"status": "error", "message": f"source file not found: {source}"}))
         sys.exit(1)
+
+    if os.path.exists(output):
+        if os.path.samefile(source, output):
+            print(json.dumps({"status": "error", "message": "output is the source file; choose a different output name"}))
+            sys.exit(1)
+        if spec.get("overwrite") is not True:
+            print(json.dumps({"status": "error", "message": f"output already exists: {output} (choose another name, or set \"overwrite\": true)"}))
+            sys.exit(1)
 
     if mode not in ("lossless", "reencode"):
         print(json.dumps({"status": "error", "message": f"invalid mode: {mode}"}))
