@@ -172,4 +172,4 @@ python3 -c "t=open('asr_whole.txt').read(); print(len(t)); print(t[-800:])"
 
 ## 许可证
 
-按"原样"提供,仅供个人与学习教育用途。如需再分发,请在本仓库中添加 LICENSE 文件。
+MIT 许可证——见 [LICENSE](../LICENSE)。

@@ -165,7 +165,7 @@ python3 /Users/GreggChen/.claude/skills/qwen-video-gen/scripts/check_video.py <t
 # Hosted link:
 python3 /Users/GreggChen/.claude/skills/qwen-video-gen/scripts/check_video.py <task_id> <api_key_env> <api_url_host_root> --mode=link --url-file=<scratch_url_file_path>
 ```
-where `<api_url_host_root>` is the provider's `api_url` with the path stripped back to the host (e.g. `https://llm-pke1xmem59p5giq5.cn-beijing.maas.aliyuncs.com`) — task status lives on the **same host** as submission, at `/api/v1/tasks/{task_id}`. Pass the same `--mode` and path flag on every poll.
+where `<api_url_host_root>` is the provider's `api_url` with the path stripped back to the host (e.g. `https://<YOUR_WORKSPACE_ID>.<YOUR_REGION>.maas.aliyuncs.com`) — task status lives on the **same host** as submission, at `/api/v1/tasks/{task_id}`. Pass the same `--mode` and path flag on every poll.
 
 - `PENDING` / `RUNNING` → schedule another wakeup (~120–180s is reasonable; first check can be sooner).
 - `SUCCEEDED` (download mode) → script already downloaded the video and printed `{"task_status":"SUCCEEDED","mode":"download","local_path":"...","usage":{...}}`. Report the **local path**. Use the `usage` block (`output_video_duration`, `SR`, `fps`, `ratio`) to tell Gregg what the call produced / consumed.

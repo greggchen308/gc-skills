@@ -74,7 +74,9 @@ Every bundled script uses the **Python standard library only** — no `pip insta
   `/usr/bin/security`. Export the variable before running `chunked_asr.py`.
 - **Endpoints are account-specific.** The `api_url` in both `providers.json` files is a
   workspace-scoped MaaS host; `qwen-video-gen` also has a separate global
-  `upload_api_base` for temp uploads. Replace these with your own endpoints.
+  `upload_api_base` for temp uploads. The committed `api_url` values are placeholders:
+  replace `<YOUR_WORKSPACE_ID>` and `<YOUR_REGION>` with your own before first use.
+  [`.env.example`](.env.example) lists the API-key variables.
 - **Model lists are snapshots, not ground truth.** `models_used` records `expires` and
   `free_quota` notes, and the skills flag models expiring within 7 days. Several recorded
   expiry dates have since passed — verify against your provider and use the skill's
@@ -124,9 +126,8 @@ generalize:
   project memory. It cannot produce its report on a machine without that state.
 - Vendor notes (model names, free quotas, ASR quirks) are observations from the author's
   runs, not a stable API contract. Re-check before relying on them.
-- There is no repository-wide `LICENSE` file. `meralion-transcribe/README.md` states
-  "as-is for personal and educational use"; other skills state no terms. Add a LICENSE
-  before redistributing.
+- Everything here is MIT-licensed; see [`LICENSE`](LICENSE). The licence does not cover
+  the terms of the third-party APIs the skills call.
 
 ## Adding a skill
 

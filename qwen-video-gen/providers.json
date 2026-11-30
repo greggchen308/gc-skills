@@ -1,7 +1,7 @@
 {
   "providers": {
     "dashscope-qwen-video": {
-      "api_url": "https://llm-pke1xmem59p5giq5.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis",
+      "api_url": "https://<YOUR_WORKSPACE_ID>.<YOUR_REGION>.maas.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis",
       "api_key_env": "DASHSCOPE_API_KEY",
       "upload_api_base": "https://dashscope.aliyuncs.com",
       "models_used": [

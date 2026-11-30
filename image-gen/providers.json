@@ -1,7 +1,7 @@
 {
   "providers": {
     "dashscope-qwen": {
-      "api_url": "https://llm-pke1xmem59p5giq5.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
+      "api_url": "https://<YOUR_WORKSPACE_ID>.<YOUR_REGION>.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
       "api_key_env": "DASHSCOPE_API_KEY",
       "models_used": [
         { "name": "qwen-image-2.0-pro-2026-04-22", "expires": null }

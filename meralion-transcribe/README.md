@@ -216,4 +216,4 @@ had already assumed they were in.
 
 ## License
 
-Provided as-is for personal and educational use. Add a LICENSE to this repository if you plan to redistribute.
+MIT — see [LICENSE](../LICENSE).
